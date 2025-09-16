@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Tajny dostęp</title>
+  <style>
+    body {
+      background-color: #0a0a0a;
+      color: #00ffcc;
+      font-family: "Courier New", monospace;
+      text-align: center;
+      margin-top: 120px;
+    }
+    h2 {
+      color: #00ffcc;
+      text-shadow: 0 0 10px #00ffcc;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #00ffcc;
+      background: black;
+      color: #00ffcc;
+      outline: none;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      font-size: 16px;
+      border: 2px solid #00ffcc;
+      background: black;
+      color: #00ffcc;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00ffcc;
+      color: black;
+    }
+    #info {
+      margin-top: 30px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 15px #00ffcc;
+    }
+    .error {
+      color: red;
+      text-shadow: 0 0 10px red;
+    }
+    /* mały responsywny tweak */
+    @media (max-width: 480px) {
+      body { margin-top: 60px; }
+      input { width: 60%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <h2>🔒 Wpisz kod dostępu:</h2>
+
+    <!-- formularz: naciśnięcie Enter wywoła onsubmit -->
+    <form id="kodForm" onsubmit="sprawdzKod(); return false;">
+      <input type="password" id="kod" placeholder="********" autocomplete="off" />
+      <button type="submit">ENTER</button>
+    </form>
+  </div>
+
+  <div id="info"></div>
+
+  <script>
+    // ustaw fokus na input po załadowaniu
+    window.onload = function() {
+      document.getElementById("kod").focus();
+    };
+
+    function sprawdzKod() {
+      const kod = document.getElementById("kod").value;
+      const poprawnyKod = "121523192184918"; // ← tutaj ustaw swój kod
+
+      if (kod === poprawnyKod) {
+        document.getElementById("panel").style.display = "none";
+        document.getElementById("info").innerHTML =
+          "✔ Dostęp przyznany<br><br>📅 Czwartek 18.09.2025<br>🕕 Godz. 18:00<br>ul. Graniczna 53b";
+      } else {
+        document.getElementById("info").innerHTML = `
+          <span class="error">❌ Kod niepoprawny</span><br>
+          <button onclick="sprobujPonownie()">Spróbuj ponownie</button>
+        `;
+      }
+    }
+
+    function sprobujPonownie() {
+      document.getElementById("kod").value = "";
+      document.getElementById("info").innerHTML = "";
+      document.getElementById("kod").focus();
+    }
+  </script>
+</body>
+</html>
